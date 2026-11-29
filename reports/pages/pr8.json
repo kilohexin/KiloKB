@@ -1,0 +1,72 @@
+{
+  "run": {
+    "base": "e4ad4d2358ff143bf3dbe6e0f5fbb7600b2ae898",
+    "head": "b065374b291001d914ca691187a6cfd0279da6a4",
+    "bootstrap": true,
+    "baseline_created": true,
+    "profile": "ci_small",
+    "retriever": "bm25",
+    "dense_or_reranker_executed": false,
+    "label_sha256": "8b69452ee1a9c460592a77be574fa7d10a5159e3af64e872bf3502a31af682fb",
+    "scorer_sha256": {
+      "kilokb/pr_report.py": "3dca1f5bed47e89c8c46071c375f75fe8ffe03cbfbf13b50a1687c97384ad8d3",
+      "kilokb/pr_probe.py": "1ac5ae33096e62f7969244606441ff9f607ea129e0cb8fc5f36ba78a463d84ea"
+    },
+    "changed_files": [
+      ".github/workflows/retrieval-pr.yml",
+      ".gitignore",
+      "README.md",
+      "evals/pr-retrieval.json",
+      "kilokb/pr_probe.py",
+      "kilokb/pr_report.py",
+      "tests/fixtures/pr_reports/degraded.json",
+      "tests/fixtures/pr_reports/overflow.json",
+      "tests/fixtures/pr_reports/pass.json",
+      "tests/fixtures/pr_reports/review.json",
+      "tests/test_pr_report.py"
+    ],
+    "scoring_changed": false,
+    "labels_changed": false,
+    "label_changes": {
+      "added": [],
+      "removed": [],
+      "modified": []
+    },
+    "full_model_run_required": false,
+    "index_cost": {
+      "vector_recompute": "not_run",
+      "vector_reuse": "not_run"
+    },
+    "reproduce": "python -m kilokb.pr_report --base e4ad4d2358ff143bf3dbe6e0f5fbb7600b2ae898 --head b065374b291001d914ca691187a6cfd0279da6a4 --bootstrap"
+  },
+  "summary": {
+    "status": "pass",
+    "exit_code": 0,
+    "reason": "No configured regression gate fired",
+    "comparable_queries": 54,
+    "changed_queries": 0,
+    "failures": [],
+    "review": [],
+    "base": {
+      "evidence_recall_at_5": 0.7714285714285715,
+      "evidence_queries": 35,
+      "compare_complete": 6,
+      "compare_queries": 12,
+      "wrong_version_queries": 0,
+      "unanswerable_returns": 12,
+      "version_conflicts_rejected": 6
+    },
+    "head": {
+      "evidence_recall_at_5": 0.7714285714285715,
+      "evidence_queries": 35,
+      "compare_complete": 6,
+      "compare_queries": 12,
+      "wrong_version_queries": 0,
+      "unanswerable_returns": 12,
+      "version_conflicts_rejected": 6
+    },
+    "recall_delta": 0.0
+  },
+  "actions_url": "https://github.com/kilohexin/KiloKB/actions/runs/46226397595",
+  "artifact_url": "https://github.com/kilohexin/KiloKB/actions/runs/46226397595/artifacts/15296038232"
+}
