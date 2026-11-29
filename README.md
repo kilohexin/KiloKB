@@ -95,6 +95,10 @@ python -m kilokb.site_regression --output pr-retrieval-report/pages-regression
 
 退化复现需要包含 #8 合并提交的 Git 历史。脚本在临时克隆中清空比较模式的 V2 BM25 候选，运行原评分器并保存完整轨迹。原文不变，`orm-migration` 的两条 V2 标注证据由第 1 和第 3 名变为未命中，门禁返回 `fail`。网站同时提供 [PR #8 CI 通过记录](https://github.com/kilohexin/KiloKB/actions/runs/46226397595) 与 [受控复跑报告](reports/pages/controlled-regression.json)。
 
+## CARLA Town01 示例
+
+LangGraph 工作流对齐多次仿真的观测窗，检索固定代次的场景与指标证据，再生成带原始帧引用的诊断报告。示例提供可恢复 checkpoint、五项验收 rubric 和离线审计命令。 [运行与审计步骤](examples/carla_workbench/README.md)
+
 ## 拒答评测与阈值
 
 [题集](evals/pydantic-confidence.json)覆盖有答案、库内无答案和版本冲突。50 道题按题族拆成开发集 30 道和留出集 20 道。无答案标注以仓库锁定的两份文档为范围。比较题按版本侧计分，版本冲突单独统计。

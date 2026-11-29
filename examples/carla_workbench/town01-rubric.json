@@ -1,0 +1,19 @@
+{
+  "comparison_id": "df1f0b73cc43548edf72c62a377b390583e6c789777077518c4731dc380e63ed",
+  "window": {
+    "start_seconds": 0,
+    "end_seconds": 49.85,
+    "endpoint": "inclusive",
+    "frames_per_attempt": 998,
+    "jerk_samples_per_attempt": 997,
+    "step_seconds": 0.05
+  },
+  "attempts_per_role": 2,
+  "directions": {
+    "collision_count": "unchanged",
+    "minimum_center_distance_m": "decreased",
+    "longitudinal_jerk_abs_p95_m_s3": "increased"
+  },
+  "hypotheses": ["gap_and_jerk"],
+  "gaps": ["scenario_coverage"]
+}
