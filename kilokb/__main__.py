@@ -76,7 +76,20 @@ def main() -> None:
     add_model_options(run)
     inspect = operations.add_parser("status", help="Inspect a job and current active generation")
     inspect.add_argument("--job", type=int, required=True)
+    site = commands.add_parser("site", help="Export the public experiment replay")
+    site_build = site.add_subparsers(dest="operation", required=True).add_parser("build")
+    site_build.add_argument("--run", type=Path, default=Path("reports"), help="Directory of verified reports")
+    site_build.add_argument("--output", type=Path, default=Path("_site"))
+    site_build.add_argument("--base-path", default="/KiloKB/")
     options = parser.parse_args()
+    if options.command == "site":
+        from .site_export import build_site
+
+        try:
+            build_site(options.run, options.output, options.base_path)
+        except (OSError, ValueError, KeyError) as exc:
+            site_build.error(str(exc))
+        return
     command = {"orm-demo": demo, "orm-compare": compare, "search": search,
                "orm-rerank-freeze": freeze, "orm-rerank": rerank,
                "confidence-eval": confidence, "index": index}[options.command]

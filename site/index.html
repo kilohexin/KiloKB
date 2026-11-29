@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="回放 KiloKB 的 Pydantic 双版本证据、检索与重排实测、拒答评测和 PR 检索回归报告。">
+  <meta name="kilokb-base-path" content="__BASE_PATH__">
+  <title>KiloKB · 版本感知的知识检索</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到内容</a>
+  <header class="topbar">
+    <div class="shell header">
+      <a class="brand" href="#main"><span class="mark" aria-hidden="true"></span>KiloKB</a>
+      <nav aria-label="展示页">
+        <a href="#evidence">原文证据</a>
+        <a href="#regression">PR 回归</a>
+        <a href="#evaluation">评测结果</a>
+      </nav>
+      <a class="repo-link" href="https://github.com/kilohexin/KiloKB">GitHub 源码</a>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">版本感知的<br>知识检索</h1>
+        <p>用同一个 ORM 迁移问题查看 Pydantic 双版本原文，追踪证据在检索、重排和代码变更后的排名。</p>
+        <a class="button primary" href="#evidence">查看原文证据</a>
+      </div>
+      <div class="hero-figure">
+        <p>KiloKB / Pydantic ORM 实验</p>
+        <div class="hero-stats">
+          <a href="#evidence"><strong id="version-count">2</strong><span>个文档版本</span><small>v1.10.15 · v2.7.4</small></a>
+          <a href="#regression"><strong id="pr-count">–</strong><span>道 PR 回归题</span><small>BM25 · Top 5</small></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence" class="section" aria-labelledby="evidence-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="evidence-title">Pydantic 双版本证据</h2>
+          <p>固定数据回放。选题并切换检索方法，查看各版本命中的原文行。</p>
+        </div>
+        <a href="https://github.com/kilohexin/KiloKB#快速开始">本地运行自定义查询</a>
+      </div>
+      <div class="controls">
+        <label>预设问题 <select id="preset"></select></label>
+        <label>检索方法
+          <select id="method">
+            <option value="bm25">BM25</option>
+            <option value="dense">BGE-M3 Dense</option>
+            <option value="hybrid">混合检索 RRF</option>
+            <option value="maxsim">RRF + MaxSim</option>
+          </select>
+        </label>
+      </div>
+      <p class="query" id="query"></p>
+      <div class="evidence-grid" id="evidence-grid" aria-live="polite"></div>
+      <noscript><p>启用 JavaScript 可回放证据。<a href="./reports/pydantic-orm-hybrid-cpu.json">下载原始报告</a></p></noscript>
+    </section>
+
+    <section id="regression" class="section" aria-labelledby="regression-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="regression-title">PR 检索回归</h2>
+          <p>用同一套评分规则比较两次提交，定位最先丢失原文的阶段。</p>
+        </div>
+      </div>
+      <div class="regression-grid">
+        <article class="panel">
+          <div class="panel-head"><h3>PR #8 · 公开 CI</h3><span class="status good" id="pr-status"></span></div>
+          <dl class="facts" id="pr-facts"></dl>
+          <div class="links">
+            <a id="ci-link">查看 Actions 运行</a>
+            <a href="./reports/pages/pr8.json" download>下载报告 JSON</a>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h3>受控退化复跑</h3><span class="status bad" id="demo-status"></span></div>
+          <div class="panel-content">
+            <p>在临时提交中清空比较模式的 V2 BM25 候选，V2 证据在候选生成阶段丢失。</p>
+            <p id="regression-query" class="query"></p>
+            <fieldset class="segments" id="revision">
+              <legend class="sr-only">选择提交</legend>
+              <label><input type="radio" name="revision" value="base" checked><span>变更前</span></label>
+              <label><input type="radio" name="revision" value="head"><span>变更后</span></label>
+            </fieldset>
+            <div id="regression-ranks" aria-live="polite"></div>
+            <div class="links">
+              <a href="./reports/pages/controlled-regression.json" download>下载逐题报告</a>
+              <a href="https://github.com/kilohexin/KiloKB#展示页与实验复现">复跑命令</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="evaluation" class="section" aria-labelledby="evaluation-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="evaluation-title">检索效果与成本</h2>
+          <p>同一批问题比较 BM25、Dense 和 RRF。重排实验复用冻结的 RRF 候选。</p>
+        </div>
+      </div>
+      <div class="evaluation-grid">
+        <article class="panel">
+          <div class="panel-content">
+            <div class="controls">
+              <fieldset class="segments" id="experiment">
+                <legend class="sr-only">选择实验</legend>
+                <label><input type="radio" name="experiment" value="hybrid" checked><span>检索对照</span></label>
+                <label><input type="radio" name="experiment" value="rerank"><span>重排对照</span></label>
+              </fieldset>
+              <label class="sr-only" for="subset">问题子集</label>
+              <select id="subset">
+                <option value="all">全部题</option>
+                <option value="zh">纯中文</option>
+                <option value="api">带 API 名</option>
+              </select>
+            </div>
+            <div class="chart-heading">
+              <h3>Top 5 找齐标注证据的版本侧</h3>
+              <button type="button" id="view-toggle" aria-pressed="false">查看数据表</button>
+            </div>
+            <div id="experiment-results" aria-live="polite"></div>
+            <p class="small" id="scope"></p>
+            <p class="small" id="corpus-links"></p>
+            <div class="links"><a id="experiment-report" download>下载当前实验 JSON</a></div>
+          </div>
+        </article>
+        <aside class="evaluation-side">
+          <article class="panel">
+            <div class="panel-head"><h3>拒答阈值 · 留出集</h3></div>
+            <div class="panel-content">
+              <p id="confidence-setup"></p>
+              <div id="confidence-table"></div>
+              <p class="small">按检索返回的证据计分。阈值在留出集上增加了误拒，因此保留为显式选项。</p>
+              <div class="links"><a href="./reports/pydantic-confidence-cuda.json" download>下载逐题评测 JSON</a></div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><h3>复现实验</h3></div>
+            <div class="panel-content commands">
+              <code>python -m kilokb orm-compare --hybrid --device cpu</code>
+              <code>python -m kilokb orm-rerank --candidates reports/pydantic-orm-rrf-candidates.jsonl --device cuda</code>
+              <code>python -m kilokb confidence-eval --device cuda</code>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </section>
+    <footer class="footer"><strong>KiloKB</strong><a href="https://github.com/kilohexin/KiloKB">仓库与使用文档</a></footer>
+  </main>
+</body>
+</html>

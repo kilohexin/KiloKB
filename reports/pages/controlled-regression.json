@@ -1,0 +1,1463 @@
+{
+  "run": {
+    "base": "6bda86a2b7dbc2fab5f7c95f54763558386779c6",
+    "head": "8e5b0cd5770bcc5c18afcccf2c1f227b650ecb8a",
+    "bootstrap": false,
+    "baseline_created": false,
+    "profile": "ci_small",
+    "retriever": "bm25",
+    "dense_or_reranker_executed": false,
+    "label_sha256": "8b69452ee1a9c460592a77be574fa7d10a5159e3af64e872bf3502a31af682fb",
+    "scorer_sha256": {
+      "kilokb/pr_report.py": "3dca1f5bed47e89c8c46071c375f75fe8ffe03cbfbf13b50a1687c97384ad8d3",
+      "kilokb/pr_probe.py": "1ac5ae33096e62f7969244606441ff9f607ea129e0cb8fc5f36ba78a463d84ea"
+    },
+    "changed_files": [
+      "kilokb/search.py"
+    ],
+    "scoring_changed": false,
+    "labels_changed": false,
+    "label_changes": {
+      "added": [],
+      "removed": [],
+      "modified": []
+    },
+    "full_model_run_required": true,
+    "index_cost": {
+      "vector_recompute": "not_run",
+      "vector_reuse": "not_run"
+    },
+    "reproduce": "python -m kilokb.pr_report --base 6bda86a2b7dbc2fab5f7c95f54763558386779c6 --head 8e5b0cd5770bcc5c18afcccf2c1f227b650ecb8a"
+  },
+  "summary": {
+    "status": "fail",
+    "exit_code": 1,
+    "reason": "Critical evidence or version regression",
+    "comparable_queries": 54,
+    "changed_queries": 20,
+    "failures": [
+      "orm-migration",
+      "confidence-d12",
+      "confidence-d24",
+      "confidence-d27",
+      "confidence-h16",
+      "confidence-h20"
+    ],
+    "review": [],
+    "base": {
+      "evidence_recall_at_5": 0.7685714285714286,
+      "evidence_queries": 35,
+      "compare_complete": 6,
+      "compare_queries": 12,
+      "wrong_version_queries": 0,
+      "unanswerable_returns": 12,
+      "version_conflicts_rejected": 6
+    },
+    "head": {
+      "evidence_recall_at_5": 0.6638095238095238,
+      "evidence_queries": 35,
+      "compare_complete": 0,
+      "compare_queries": 12,
+      "wrong_version_queries": 0,
+      "unanswerable_returns": 12,
+      "version_conflicts_rejected": 6
+    },
+    "recall_delta": -0.10476190476190472
+  },
+  "diff": [
+    {
+      "qid": "orm-migration",
+      "query": "V1 orm_mode from_orm and V2 from_attributes model_validate",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": 3
+        },
+        "candidate_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": 3
+        },
+        "coverage": 1.0,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": false,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L122-L134",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L146-L154",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L479-L483",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L166-L171"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L233-L261",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L133-L144",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L250-L291",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1496-L1518",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L363-L386"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {
+          "1": 1,
+          "2": null,
+          "3": null
+        },
+        "candidate_ranks": {
+          "1": 1,
+          "2": null,
+          "3": null
+        },
+        "coverage": 0.3333333333333333,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": false,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L122-L134",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L146-L154",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L479-L483",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L166-L171"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": "candidate_generation",
+      "lost_complete_sides": [
+        "v2.7.4"
+      ],
+      "critical_failure": true
+    },
+    {
+      "qid": "confidence-d03",
+      "query": "比较两个选定版本从任意对象属性创建模型时需要的配置和入口 API。",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {
+          "1": null,
+          "2": null,
+          "3": null,
+          "4": null
+        },
+        "candidate_ranks": {
+          "1": null,
+          "2": null,
+          "3": null,
+          "4": null
+        },
+        "coverage": 0.0,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": false,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L1-L13"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1-L13",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1086-L1115",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1496-L1518",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1191-L1223",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1666-L1682"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {
+          "1": null,
+          "2": null,
+          "3": null,
+          "4": null
+        },
+        "candidate_ranks": {
+          "1": null,
+          "2": null,
+          "3": null,
+          "4": null
+        },
+        "coverage": 0.0,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": false,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L1-L13"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": null,
+      "lost_complete_sides": [],
+      "critical_failure": false
+    },
+    {
+      "qid": "confidence-d04",
+      "query": "使用 from_orm 或 model_validate 读取 SQLAlchemy 对象时，如何让 Pydantic 自动提交数据库事务？",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L122-L134",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L146-L154",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L135-L145",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L347-L356"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L233-L261",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L250-L291",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L292-L333",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L487-L506",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L427-L448"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L122-L134",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L146-L154",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L135-L145",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L347-L356"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": null,
+      "lost_complete_sides": [],
+      "critical_failure": false
+    },
+    {
+      "qid": "confidence-d08",
+      "query": "parse_raw 与 model_validate_json 遇到 JSON 对象中的重复键时，是否会抛错，保留哪个值？",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L227-L240",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L66-L89",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L499-L514",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L185-L208"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L487-L506",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L468-L491",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L133-L144",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L49-L52",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L427-L448"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L227-L240",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L66-L89",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L499-L514",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L185-L208"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": null,
+      "lost_complete_sides": [],
+      "critical_failure": false
+    },
+    {
+      "qid": "confidence-d12",
+      "query": "比较两个版本不经校验构建模型时省略 _fields_set 的效果。",
+      "versions": [
+        "v2.7.4",
+        "v1.10.15"
+      ],
+      "base": {
+        "evidence_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1
+        },
+        "candidate_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1
+        },
+        "coverage": 1.0,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": false,
+        "ranked_sources": {
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L594-L614",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L565-L602",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L124-L134",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L86-L112",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L75-L96"
+          ],
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L258-L267",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L249-L261",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L104-L113",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L47-L65"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {
+          "1": null,
+          "2": null,
+          "3": null,
+          "4": 1,
+          "5": 1,
+          "6": 1
+        },
+        "candidate_ranks": {
+          "1": null,
+          "2": null,
+          "3": null,
+          "4": 1,
+          "5": 1,
+          "6": 1
+        },
+        "coverage": 0.5,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": false,
+        "ranked_sources": {
+          "v2.7.4": [],
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L258-L267",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L249-L261",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L104-L113",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L47-L65"
+          ]
+        }
+      },
+      "review": [],
+      "first_loss_stage": "candidate_generation",
+      "lost_complete_sides": [
+        "v2.7.4"
+      ],
+      "critical_failure": true
+    },
+    {
+      "qid": "confidence-d14",
+      "query": "construct() 和 model_construct() 在处理一万个字段时各需要多少毫秒？",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L249-L261",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L258-L267",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L104-L113",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L347-L356"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L558-L579",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L611-L620",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L594-L614",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L548-L559",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L620-L629"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L249-L261",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L258-L267",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L104-L113",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L347-L356"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": null,
+      "lost_complete_sides": [],
+      "critical_failure": false
+    },
+    {
+      "qid": "confidence-d23",
+      "query": "多个线程同时调用 create_model 创建同名类时，Pydantic 是否保证得到同一个类对象？",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L347-L356",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L278-L292",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L290-L312",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L323-L340",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L249-L261"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1086-L1115",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1131-L1185",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1110-L1147",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1609-L1614",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1590-L1611"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L347-L356",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L278-L292",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L290-L312",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L323-L340",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L249-L261"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": null,
+      "lost_complete_sides": [],
+      "critical_failure": false
+    },
+    {
+      "qid": "confidence-d24",
+      "query": "比较所选文档，model_rebuild() 在最外层模型调用时会构建什么，调用前有哪些类型必须就绪？",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": 1
+        },
+        "candidate_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": 1
+        },
+        "coverage": 1.0,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L104-L113",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L347-L356",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L66-L89",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L323-L340",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L220-L232",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L186-L226",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L124-L134",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L133-L144",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L113-L127"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {
+          "1": null,
+          "2": null,
+          "3": null
+        },
+        "candidate_ranks": {
+          "1": null,
+          "2": null,
+          "3": null
+        },
+        "coverage": 0.0,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L104-L113",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L347-L356",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L66-L89",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L323-L340",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": "candidate_generation",
+      "lost_complete_sides": [
+        "v2.7.4"
+      ],
+      "critical_failure": true
+    },
+    {
+      "qid": "confidence-d25",
+      "query": "递归模型的 schema 重建最多支持多少层嵌套，达到上限后会出现什么错误码？",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L409-L424",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L468-L478",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L431-L442",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L459-L476"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L124-L134",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L186-L226",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L133-L144",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1-L13",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L220-L232"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L409-L424",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L468-L478",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L431-L442",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L459-L476"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": null,
+      "lost_complete_sides": [],
+      "critical_failure": false
+    },
+    {
+      "qid": "confidence-d27",
+      "query": "两个版本在一次校验发现多个错误时，会抛出几个 ValidationError，是否包含所有错误？",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1
+        },
+        "candidate_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1
+        },
+        "coverage": 1.0,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": false,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L172-L192",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L135-L145",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L34-L48",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L227-L240"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L387-L420",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L435-L476",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1289-L1325",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1683-L1722",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1741-L1774"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": null,
+          "5": null,
+          "6": null
+        },
+        "candidate_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": null,
+          "5": null,
+          "6": null
+        },
+        "coverage": 0.5,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": false,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L172-L192",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L135-L145",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L34-L48",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L227-L240"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": "candidate_generation",
+      "lost_complete_sides": [
+        "v2.7.4"
+      ],
+      "critical_failure": true
+    },
+    {
+      "qid": "confidence-d30",
+      "query": "如何配置 ValidationError，让内置错误消息自动根据用户语言切换为简体中文？",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L172-L192",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L135-L145",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L34-L48",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L227-L240"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L387-L420",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L435-L476",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1289-L1325",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1683-L1722",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1741-L1774"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L172-L192",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L135-L145",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L34-L48",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L227-L240"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": null,
+      "lost_complete_sides": [],
+      "critical_failure": false
+    },
+    {
+      "qid": "confidence-h03",
+      "query": "自定义根类型为字符串列表时，如何让 __root__ 或 RootModel 在超过十个元素时自动截断？",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L357-L370",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L368-L381",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L375-L387",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L155-L166"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1191-L1223",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1234-L1277",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1210-L1252",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L594-L614"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L357-L370",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L368-L381",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L375-L387",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L155-L166"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": null,
+      "lost_complete_sides": [],
+      "critical_failure": false
+    },
+    {
+      "qid": "confidence-h09",
+      "query": "比较两个版本，字段的顺序在哪些 schema、错误和序列化结果中得到保留？",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": null,
+          "5": null,
+          "6": null
+        },
+        "candidate_ranks": {
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 6,
+          "5": 6,
+          "6": 6
+        },
+        "coverage": 0.5,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": false,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L409-L424",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L468-L478",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L431-L442",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L459-L476"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L124-L134",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L186-L226",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L133-L144",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1-L13",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L220-L232"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": null,
+          "5": null,
+          "6": null
+        },
+        "candidate_ranks": {
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": null,
+          "5": null,
+          "6": null
+        },
+        "coverage": 0.5,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": false,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L409-L424",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L468-L478",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L431-L442",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L459-L476"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": null,
+      "lost_complete_sides": [],
+      "critical_failure": false
+    },
+    {
+      "qid": "confidence-h10",
+      "query": "如何让模型的 schema 和字典导出自动按照中文字段别名的拼音顺序排列？",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L409-L424",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L468-L478",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L431-L442",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L459-L476"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L124-L134",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L186-L226",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L133-L144",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1-L13",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L220-L232"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L84-L111",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L409-L424",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L468-L478",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L431-L442",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L459-L476"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": null,
+      "lost_complete_sides": [],
+      "critical_failure": false
+    },
+    {
+      "qid": "confidence-h15",
+      "query": "Field(default_factory=...) 中的工厂抛出网络超时异常后，怎样配置自动重试三次和指数退避？",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L468-L478",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L459-L476",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L21-L38",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L420-L430",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L409-L424"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1442-L1471",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1410-L1428",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1508-L1537",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1388-L1406",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1110-L1147"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L468-L478",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L459-L476",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L21-L38",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L420-L430",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L409-L424"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": null,
+      "lost_complete_sides": [],
+      "critical_failure": false
+    },
+    {
+      "qid": "confidence-h16",
+      "query": "比较两个版本，PrivateAttr 的名称可以使用 __attr__ 这样的双下划线形式吗？",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1
+        },
+        "candidate_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1
+        },
+        "coverage": 1.0,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": false,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L484-L498"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1508-L1537"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": null,
+          "4": null
+        },
+        "candidate_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": null,
+          "4": null
+        },
+        "coverage": 0.5,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": false,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L484-L498"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": "candidate_generation",
+      "lost_complete_sides": [
+        "v2.7.4"
+      ],
+      "critical_failure": true
+    },
+    {
+      "qid": "confidence-h17",
+      "query": "如何配置 PrivateAttr，让私有属性在保存模型时自动用 AES 加密并在加载时解密？",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L484-L498"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1496-L1518",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1508-L1537"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L484-L498"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": null,
+      "lost_complete_sides": [],
+      "critical_failure": false
+    },
+    {
+      "qid": "confidence-h18",
+      "query": "两个版本生成模型签名时，字段别名和字段名谁优先，什么时候会加入 **data？",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {
+          "1": null,
+          "2": null,
+          "3": null,
+          "4": null,
+          "5": null,
+          "6": null,
+          "7": null,
+          "8": null,
+          "9": null,
+          "10": null
+        },
+        "candidate_ranks": {
+          "1": 11,
+          "2": 11,
+          "3": 11,
+          "4": 11,
+          "5": 15,
+          "6": 15,
+          "7": 8,
+          "8": 8,
+          "9": 8,
+          "10": 8
+        },
+        "coverage": 0.0,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": false,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L515-L527",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L166-L171",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L236-L248",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L11-L20",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L499-L514"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L643-L684",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1538-L1562",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1042-L1082",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L628-L632",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L744-L797"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {
+          "1": null,
+          "2": null,
+          "3": null,
+          "4": null,
+          "5": null,
+          "6": null,
+          "7": null,
+          "8": null,
+          "9": null,
+          "10": null
+        },
+        "candidate_ranks": {
+          "1": 11,
+          "2": 11,
+          "3": 11,
+          "4": 11,
+          "5": null,
+          "6": null,
+          "7": null,
+          "8": null,
+          "9": null,
+          "10": null
+        },
+        "coverage": 0.0,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": false,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L515-L527",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L166-L171",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L236-L248",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L11-L20",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L499-L514"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": null,
+      "lost_complete_sides": [],
+      "critical_failure": false
+    },
+    {
+      "qid": "confidence-h19",
+      "query": "用 functools.wraps 装饰模型的自定义 __init__ 后，inspect.signature 会优先使用 __wrapped__ 还是 __signature__？",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L528-L546",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L357-L370",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L227-L240",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L544-L550",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L459-L476"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1563-L1599",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1590-L1611",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L620-L629",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1508-L1537",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L336-L378"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {},
+        "candidate_ranks": {},
+        "coverage": null,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": true,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L528-L546",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L357-L370",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L227-L240",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L544-L550",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L459-L476"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": null,
+      "lost_complete_sides": [],
+      "critical_failure": false
+    },
+    {
+      "qid": "confidence-h20",
+      "query": "在两个版本中，match-case 匹配 Pydantic 模型时会创建新模型吗，实际执行了什么？",
+      "versions": [
+        "v1.10.15",
+        "v2.7.4"
+      ],
+      "base": {
+        "evidence_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1
+        },
+        "candidate_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1
+        },
+        "coverage": 1.0,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": false,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L551-L559",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L155-L166",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L135-L145",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L34-L48",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L515-L527"
+          ],
+          "v2.7.4": [
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1615-L1643",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1079-L1085",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1410-L1428",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L1042-L1082",
+            "https://github.com/pydantic/pydantic/blob/1ab655a54c0defdc5a2a9b13bc90feb6fba78719/docs/concepts/models.md#L558-L579"
+          ]
+        }
+      },
+      "head": {
+        "evidence_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": null,
+          "4": null
+        },
+        "candidate_ranks": {
+          "1": 1,
+          "2": 1,
+          "3": null,
+          "4": null
+        },
+        "coverage": 0.5,
+        "wrong_version": [],
+        "bad_citations": [],
+        "unexpected_error": null,
+        "conflict_rejected": false,
+        "missing_expected_error": false,
+        "unanswerable_return": false,
+        "ranked_sources": {
+          "v1.10.15": [
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L551-L559",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L155-L166",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L135-L145",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L34-L48",
+            "https://github.com/pydantic/pydantic/blob/5476a758c8ac59887dbfa3aa1c3481d0a0e20837/docs/usage/models.md#L515-L527"
+          ],
+          "v2.7.4": []
+        }
+      },
+      "review": [],
+      "first_loss_stage": "candidate_generation",
+      "lost_complete_sides": [
+        "v2.7.4"
+      ],
+      "critical_failure": true
+    }
+  ]
+}

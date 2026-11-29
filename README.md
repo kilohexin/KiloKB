@@ -2,6 +2,8 @@
 
 面向技术文档的版本感知检索。输入一个 ORM 迁移问题，KiloKB 分别检索 Pydantic v1.10.15 和 v2.7.4 的文档，每条结果都能打开固定 commit 中的原文。
 
+[打开 GitHub Pages 展示页](https://kilohexin.github.io/KiloKB/)
+
 ## 快速开始
 
 在仓库根目录使用 Python 3.10 或更新版本运行。示例语料随仓库提供，检索使用 Python 标准库，可离线运行。
@@ -81,6 +83,17 @@ python -m kilokb.pr_report --base BASE_SHA --head HEAD_SHA --output pr-retrieval
 证据原句在新文档中唯一匹配时自动重定位。改写和删除进入人工复核。所有固定题和哨兵题都参与，版本冲突单独检查预期错误码。报告保留前后证据排名、首次可观察到的丢失阶段、原文链接及两侧轨迹。无答案计数衡量证据误返回。
 
 GitHub Actions 使用只读权限，把 `summary.md` 写入作业摘要并上传 `run.json`、`summary.json`、`diff.jsonl` 与 `traces/`。失败也会保留诊断附件。将 `Retrieval regression / retrieval` 配成 required check 后，可由仓库规则执行合并门禁。 [CI 工作流](.github/workflows/retrieval-pr.yml)
+
+## 展示页与实验复现
+
+展示页回放三道预设题的证据、PR #8 的公开 CI、受控退化以及已提交的检索、重排和拒答报告。默认分支部署到 GitHub Pages，PR 只保存预览产物。可以直接打开静态产物中的 `index.html` 离线回放。
+
+```sh
+python -m kilokb site build --run reports --output _site --base-path /KiloKB/
+python -m kilokb.site_regression --output pr-retrieval-report/pages-regression
+```
+
+退化复现需要包含 #8 合并提交的 Git 历史。脚本在临时克隆中清空比较模式的 V2 BM25 候选，运行原评分器并保存完整轨迹。原文不变，`orm-migration` 的两条 V2 标注证据由第 1 和第 3 名变为未命中，门禁返回 `fail`。网站同时提供 [PR #8 CI 通过记录](https://github.com/kilohexin/KiloKB/actions/runs/46226397595) 与 [受控复跑报告](reports/pages/controlled-regression.json)。
 
 ## 拒答评测与阈值
 
