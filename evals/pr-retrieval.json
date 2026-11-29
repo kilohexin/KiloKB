@@ -1,0 +1,1553 @@
+[
+  {
+    "qid": "orm-migration",
+    "query": "V1 orm_mode from_orm and V2 from_attributes model_validate",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 128,
+        "quote": "1. The [Config](model_config.md) property `orm_mode` must be set to `True`.\n2. The special constructor `from_orm` must be used to create the model instance."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 241,
+        "quote": "To do this, set the config attribute `model_config['from_attributes'] = True`. See"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 285,
+        "quote": "co_model = CompanyModel.model_validate(co_orm)"
+      }
+    ]
+  },
+  {
+    "qid": "getter-dict-sentinel",
+    "query": "GetterDict class",
+    "versions": [
+      "v1.10.15"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 157,
+        "quote": "Arbitrary classes are processed by *pydantic* using the `GetterDict` class (see"
+      }
+    ]
+  },
+  {
+    "qid": "construct-sentinel",
+    "query": "model_construct creating models without validation",
+    "versions": [
+      "v2.7.4"
+    ],
+    "critical": false,
+    "anchors": [
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 119,
+        "quote": "* [`model_construct()`][pydantic.main.BaseModel.model_construct]: a class method for creating models without running validation. See"
+      }
+    ]
+  },
+  {
+    "qid": "unanswerable-sentinel",
+    "query": "kilokbfictionalormsetting",
+    "versions": [
+      "v2.7.4"
+    ],
+    "critical": false,
+    "anchors": []
+  },
+  {
+    "qid": "confidence-d01",
+    "query": "在 Pydantic v1.10.15 中，从 ORM 实例读取属性创建模型，要打开哪个配置并调用哪个构造方法？",
+    "versions": [
+      "v1.10.15"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 128,
+        "quote": "1. The [Config](model_config.md) property `orm_mode` must be set to `True`."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 129,
+        "quote": "2. The special constructor `from_orm` must be used to create the model instance."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d02",
+    "query": "Pydantic v2.7.4 如何开启任意类实例的属性读取，并把 SQLAlchemy 对象转换为模型？",
+    "versions": [
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 241,
+        "quote": "To do this, set the config attribute `model_config['from_attributes'] = True`. See"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 285,
+        "quote": "co_model = CompanyModel.model_validate(co_orm)"
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d03",
+    "query": "比较两个选定版本从任意对象属性创建模型时需要的配置和入口 API。",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 128,
+        "quote": "1. The [Config](model_config.md) property `orm_mode` must be set to `True`."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 129,
+        "quote": "2. The special constructor `from_orm` must be used to create the model instance."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 241,
+        "quote": "To do this, set the config attribute `model_config['from_attributes'] = True`. See"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 285,
+        "quote": "co_model = CompanyModel.model_validate(co_orm)"
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d04",
+    "query": "使用 from_orm 或 model_validate 读取 SQLAlchemy 对象时，如何让 Pydantic 自动提交数据库事务？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [],
+    "unanswerable_versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ]
+  },
+  {
+    "qid": "confidence-d05",
+    "query": "请只按 Pydantic v2.7.4 说明 from_attributes 的开启方式。",
+    "versions": [
+      "v1.10.15"
+    ],
+    "critical": true,
+    "anchors": [],
+    "expected_error": "version_conflict",
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d06",
+    "query": "Pydantic v1.10.15 的 parse_obj、parse_raw、parse_file 各自接收什么数据？",
+    "versions": [
+      "v1.10.15"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 231,
+        "quote": "* **`parse_obj`**: this is very similar to the `__init__` method of the model, except it takes a dict"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 232,
+        "quote": "  rather than keyword arguments. If the object passed is not a dict a `ValidationError` will be raised."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 233,
+        "quote": "* **`parse_raw`**: this takes a *str* or *bytes* and parses it as *json*, then passes the result to `parse_obj`."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 234,
+        "quote": "  Parsing *pickle* data is also supported by setting the `content_type` argument appropriately."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 235,
+        "quote": "* **`parse_file`**: this takes in a file path, reads the file and passes the contents to `parse_raw`. If `content_type` is omitted,"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 236,
+        "quote": "  it is inferred from the file's extension."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d07",
+    "query": "Pydantic v2.7.4 中，model_validate 和 model_validate_json 接受的输入有何区别？",
+    "versions": [
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 431,
+        "quote": "* [`model_validate()`][pydantic.main.BaseModel.model_validate]: this is very similar to the `__init__` method of the model, except it takes a dict or an object"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 432,
+        "quote": "  rather than keyword arguments. If the object passed cannot be validated, or if it's not a dictionary"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 433,
+        "quote": "  or instance of the model in question, a `ValidationError` will be raised."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 434,
+        "quote": "* [`model_validate_json()`][pydantic.main.BaseModel.model_validate_json]: this takes a *str* or *bytes* and parses it as *json*, then passes the result to [`model_validate()`][pydantic.main.BaseModel.model_validate]."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d08",
+    "query": "parse_raw 与 model_validate_json 遇到 JSON 对象中的重复键时，是否会抛错，保留哪个值？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [],
+    "unanswerable_versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ]
+  },
+  {
+    "qid": "confidence-d09",
+    "query": "只依据 Pydantic v1.10.15，说明 parse_file 如何推断 content_type。",
+    "versions": [
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [],
+    "expected_error": "version_conflict",
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d10",
+    "query": "Pydantic v1.10.15 的 construct() 是否会执行校验，什么来源的数据适合使用它？",
+    "versions": [
+      "v1.10.15"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 251,
+        "quote": "*pydantic* also provides the `construct()` method which allows models to be created **without validation** this"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 252,
+        "quote": "can be useful when data has already been validated or comes from a trusted source and you want to create a model"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 256,
+        "quote": "    `construct()` does not do any validation, meaning it can create models which are invalid. **You should only"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 257,
+        "quote": "    ever use the `construct()` method with data which has already been validated, or you trust.**"
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d11",
+    "query": "Pydantic v2.7.4 的 model_construct() 会校验输入吗，应该传入什么数据？",
+    "versions": [
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 550,
+        "quote": "Pydantic also provides the [`model_construct()`][pydantic.main.BaseModel.model_construct] method, which allows models to be created **without validation**. This"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 563,
+        "quote": "    [`model_construct()`][pydantic.main.BaseModel.model_construct] does not do any validation, meaning it can create models which are invalid. **You should only"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 564,
+        "quote": "    ever use the [`model_construct()`][pydantic.main.BaseModel.model_construct] method with data which has already been validated, or that you definitely trust.**"
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d12",
+    "query": "比较两个版本不经校验构建模型时省略 _fields_set 的效果。",
+    "versions": [
+      "v2.7.4",
+      "v1.10.15"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 603,
+        "quote": "The `_fields_set` keyword argument to [`model_construct()`][pydantic.main.BaseModel.model_construct] is optional, but allows you to be more precise about"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 604,
+        "quote": "which fields were originally set and which weren't. If it's omitted [`model_fields_set`][pydantic.main.BaseModel.model_fields_set] will just be the keys"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 605,
+        "quote": "of the data provided."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 261,
+        "quote": "The `_fields_set` keyword argument to `construct()` is optional, but allows you to be more precise about "
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 262,
+        "quote": "which fields were originally set and which weren't. If it's omitted `__fields_set__` will just be the keys"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 263,
+        "quote": "of the data provided. "
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d13",
+    "query": "Pydantic v2.7.4 中 model_construct() 能否把嵌套字典自动构造成子模型？",
+    "versions": [
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 615,
+        "quote": "* When we say \"no validation is performed\" — this includes converting dicts to model instances. So if you have a field"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 616,
+        "quote": "  with a `Model` type, you will need to convert the inner dict to a model yourself before passing it to"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 617,
+        "quote": "  [`model_construct()`][pydantic.main.BaseModel.model_construct]."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 618,
+        "quote": "  * In particular, the [`model_construct()`][pydantic.main.BaseModel.model_construct] method does not support recursively constructing models from dicts."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d14",
+    "query": "construct() 和 model_construct() 在处理一万个字段时各需要多少毫秒？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [],
+    "unanswerable_versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ]
+  },
+  {
+    "qid": "confidence-d15",
+    "query": "Pydantic v1.10.15 声明泛型模型时应继承哪些基类，TypeVar 如何使用？",
+    "versions": [
+      "v1.10.15"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 274,
+        "quote": "* Declare one or more `typing.TypeVar` instances to use to parameterize your model."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 275,
+        "quote": "* Declare a pydantic model that inherits from `pydantic.generics.GenericModel` and `typing.Generic`,"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 276,
+        "quote": "  where you pass the `TypeVar` instances as parameters to `typing.Generic`."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 277,
+        "quote": "* Use the `TypeVar` instances as annotations where you will want to replace them with other types or"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 278,
+        "quote": "  pydantic models."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d16",
+    "query": "Pydantic v2.7.4 的泛型模型要继承哪些基类，并在哪里放 TypeVar？",
+    "versions": [
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 639,
+        "quote": "1. Declare one or more `typing.TypeVar` instances to use to parameterize your model."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 640,
+        "quote": "2. Declare a pydantic model that inherits from `pydantic.BaseModel` and `typing.Generic`,"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 641,
+        "quote": "  where you pass the `TypeVar` instances as parameters to `typing.Generic`."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 642,
+        "quote": "3. Use the `TypeVar` instances as annotations where you will want to replace them with other types or"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 643,
+        "quote": "  pydantic models."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d17",
+    "query": "两个版本的泛型模型在运行时会生成并缓存具体模型类吗？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 292,
+        "quote": "    Internally, pydantic uses `create_model` to generate a (cached) concrete `BaseModel` at runtime,"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 293,
+        "quote": "    so there is essentially zero overhead introduced by making use of `GenericModel`."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 693,
+        "quote": "    Internally, Pydantic creates subclasses of `BaseModel` at runtime when generic models are parametrized."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 694,
+        "quote": "    These classes are cached, so there should be minimal overhead introduced by the use of generics models."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d18",
+    "query": "Pydantic v2.7.4 未给泛型模型指定类型参数时，有界和无界 TypeVar 分别如何校验？",
+    "versions": [
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 850,
+        "quote": "* If you don't specify parameters before instantiating the generic model, they are validated as the bound of the `TypeVar`."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 851,
+        "quote": "* If the `TypeVar`s involved have no bounds, they are treated as `Any`."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d19",
+    "query": "泛型模型生成的具体子类缓存最多有多少条记录，何时按 LRU 淘汰？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [],
+    "unanswerable_versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ]
+  },
+  {
+    "qid": "confidence-d20",
+    "query": "运行时才知道字段结构时，两个版本提供什么动态建模函数，如何指定基类和额外校验器？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 325,
+        "quote": "There are some occasions where the shape of a model is not known until runtime. For this *pydantic* provides"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 326,
+        "quote": "the `create_model` method to allow models to be created on the fly."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 338,
+        "quote": "special key word arguments `__config__` and `__base__` can be used to customise the new model. This includes"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 339,
+        "quote": "extending a base model with extra fields."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 343,
+        "quote": "You can also add validators by passing a dict to the `__validators__` argument."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1091,
+        "quote": "There are some occasions where it is desirable to create a model using runtime information to specify the fields."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1092,
+        "quote": "For this Pydantic provides the `create_model` function to allow models to be created on the fly:"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1127,
+        "quote": "The special keyword arguments `__config__` and `__base__` can be used to customize the new model."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1128,
+        "quote": "This includes extending a base model with extra fields."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1151,
+        "quote": "You can also add validators by passing a dict to the `__validators__` argument."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d21",
+    "query": "Pydantic v1.10.15 能否从已有 NamedTuple 或 TypedDict 生成模型，提供哪些函数？",
+    "versions": [
+      "v1.10.15"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 349,
+        "quote": "Sometimes you already use in your application classes that inherit from `NamedTuple` or `TypedDict`"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 350,
+        "quote": "and you don't want to duplicate all your information to have a `BaseModel`."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 351,
+        "quote": "For this _pydantic_ provides `create_model_from_namedtuple` and `create_model_from_typeddict` methods."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 352,
+        "quote": "Those methods have the exact same keyword arguments as `create_model`."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d22",
+    "query": "Pydantic v2.7.4 动态创建的模型要能被 pickle，需要满足什么条件？",
+    "versions": [
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1186,
+        "quote": "    To pickle a dynamically created model:"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1188,
+        "quote": "    - the model must be defined globally"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1189,
+        "quote": "    - it must provide `__module__`"
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d23",
+    "query": "多个线程同时调用 create_model 创建同名类时，Pydantic 是否保证得到同一个类对象？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [],
+    "unanswerable_versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ]
+  },
+  {
+    "qid": "confidence-d24",
+    "query": "比较所选文档，model_rebuild() 在最外层模型调用时会构建什么，调用前有哪些类型必须就绪？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 229,
+        "quote": "In V2, [`model_rebuild()`][pydantic.main.BaseModel.model_rebuild] replaced `update_forward_refs()` from V1. There are some slight differences with the new behavior."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 230,
+        "quote": "The biggest change is that when calling [`model_rebuild()`][pydantic.main.BaseModel.model_rebuild] on the outermost model, it builds a core schema used for validation of the"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 231,
+        "quote": "whole model (nested models and all), so all types at all levels need to be ready before [`model_rebuild()`][pydantic.main.BaseModel.model_rebuild] is called."
+      }
+    ],
+    "unanswerable_versions": [
+      "v1.10.15"
+    ]
+  },
+  {
+    "qid": "confidence-d25",
+    "query": "递归模型的 schema 重建最多支持多少层嵌套，达到上限后会出现什么错误码？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [],
+    "unanswerable_versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ]
+  },
+  {
+    "qid": "confidence-d26",
+    "query": "仅根据 Pydantic v2.7.4，说明 model_rebuild() 替代了哪个旧方法。",
+    "versions": [
+      "v1.10.15"
+    ],
+    "critical": true,
+    "anchors": [],
+    "expected_error": "version_conflict",
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d27",
+    "query": "两个版本在一次校验发现多个错误时，会抛出几个 ValidationError，是否包含所有错误？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 174,
+        "quote": "*pydantic* will raise `ValidationError` whenever it finds an error in the data it's validating."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 181,
+        "quote": "One exception will be raised regardless of the number of errors found, that `ValidationError` will"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 182,
+        "quote": "contain information about all the errors and how they happened."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 389,
+        "quote": "Pydantic will raise `ValidationError` whenever it finds an error in the data it's validating."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 391,
+        "quote": "A single exception of type `ValidationError` will be raised regardless of the number of errors found,"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 392,
+        "quote": "and that `ValidationError` will contain information about all of the errors and how they happened."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d28",
+    "query": "Pydantic v1.10.15 的 errors() 中 loc、type、msg、ctx 分别表示什么？",
+    "versions": [
+      "v1.10.15"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 197,
+        "quote": "`loc`"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 198,
+        "quote": ": the error's location as a list. The first item in the list will be the field where the error occurred,"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 199,
+        "quote": "  and if the field is a [sub-model](models.md#recursive-models), subsequent items will be present to indicate"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 200,
+        "quote": "  the nested location of the error."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 202,
+        "quote": "`type`"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 203,
+        "quote": ": a computer-readable identifier of the error type."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 205,
+        "quote": "`msg`"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 206,
+        "quote": ": a human readable explanation of the error."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 208,
+        "quote": "`ctx`"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 209,
+        "quote": ": an optional object which contains values required to render the error message."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d29",
+    "query": "Pydantic v1.10.15 中，自定义校验代码应抛出哪些异常，随后如何汇入 ValidationError？",
+    "versions": [
+      "v1.10.15"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 177,
+        "quote": "    Validation code should not raise `ValidationError` itself, but rather raise `ValueError`, `TypeError` or"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 178,
+        "quote": "    `AssertionError` (or subclasses of `ValueError` or `TypeError`) which will be caught and used to populate"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 179,
+        "quote": "    `ValidationError`."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-d30",
+    "query": "如何配置 ValidationError，让内置错误消息自动根据用户语言切换为简体中文？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [],
+    "unanswerable_versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ]
+  },
+  {
+    "qid": "confidence-h01",
+    "query": "Pydantic v1.10.15 的自定义根类型用哪个字段声明，根值如何传给构造器或 parse_obj？",
+    "versions": [
+      "v1.10.15"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 359,
+        "quote": "Pydantic models can be defined with a custom root type by declaring the `__root__` field. "
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 361,
+        "quote": "The root type can be any type supported by pydantic, and is specified by the type hint on the `__root__` field."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 362,
+        "quote": "The root value can be passed to the model `__init__` via the `__root__` keyword argument, or as"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 363,
+        "quote": "the first and only argument to `parse_obj`."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-h02",
+    "query": "Pydantic v2.7.4 如何用 RootModel 声明自定义根类型，并传入根值？",
+    "versions": [
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1196,
+        "quote": "Pydantic models can be defined with a \"custom root type\" by subclassing [`pydantic.RootModel`][pydantic.RootModel]."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1198,
+        "quote": "The root type can be any type supported by Pydantic, and is specified by the generic parameter to `RootModel`."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1199,
+        "quote": "The root value can be passed to the model `__init__` or [`model_validate`][pydantic.main.BaseModel.model_validate]"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1200,
+        "quote": "via the first and only argument."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-h03",
+    "query": "自定义根类型为字符串列表时，如何让 __root__ 或 RootModel 在超过十个元素时自动截断？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [],
+    "unanswerable_versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ]
+  },
+  {
+    "qid": "confidence-h04",
+    "query": "请只使用 Pydantic v1.10.15 的模型文档解释 __root__ 的声明方式。",
+    "versions": [
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [],
+    "expected_error": "version_conflict",
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-h05",
+    "query": "Pydantic v1.10.15 怎么禁止重新赋值模型属性，模型里的 dict 内容还能修改吗？",
+    "versions": [
+      "v1.10.15"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 390,
+        "quote": "Models can be configured to be immutable via `allow_mutation = False`. When this is set, attempting to change the"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 391,
+        "quote": "values of instance attributes will raise errors. See [model config](model_config.md) for more details on `Config`."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 399,
+        "quote": "Trying to change `a` caused an error, and `a` remains unchanged. However, the dict `b` is mutable, and the"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 400,
+        "quote": "immutability of `foobar` doesn't stop `b` from being changed."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-h06",
+    "query": "Pydantic v2.7.4 如何冻结模型属性，frozen=True 会阻止修改内部字典吗？",
+    "versions": [
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1280,
+        "quote": "Models can be configured to be immutable via `model_config['frozen'] = True`. When this is set, attempting to change the"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1281,
+        "quote": "values of instance attributes will raise errors. See the [API reference][pydantic.config.ConfigDict.frozen] for more details."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1323,
+        "quote": "Trying to change `a` caused an error, and `a` remains unchanged. However, the dict `b` is mutable, and the"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1324,
+        "quote": "immutability of `foobar` doesn't stop `b` from being changed."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-h07",
+    "query": "只依据 Pydantic v2.7.4 说明 frozen 的配置写法。",
+    "versions": [
+      "v1.10.15"
+    ],
+    "critical": true,
+    "anchors": [],
+    "expected_error": "version_conflict",
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-h08",
+    "query": "Pydantic v1.10.15 混用有类型注解和无注解字段时，会按什么次序排列，文档建议如何避免意外？",
+    "versions": [
+      "v1.10.15"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 419,
+        "quote": "As of **v1.0** all fields with annotations (whether annotation-only or with a default value) will precede"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 420,
+        "quote": "all fields without an annotation. Within their respective groups, fields remain in the order they were defined."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 425,
+        "quote": "    As demonstrated by the example above, combining the use of annotated and non-annotated fields"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 426,
+        "quote": "    in the same model can result in surprising field orderings. (This is due to limitations of Python)"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 428,
+        "quote": "    Therefore, **we recommend adding type annotations to all fields**, even when a default value"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 429,
+        "quote": "    would determine the type by itself to guarantee field order is preserved."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-h09",
+    "query": "比较两个版本，字段的顺序在哪些 schema、错误和序列化结果中得到保留？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 415,
+        "quote": "* field order is preserved in the model [schema](schema.md)"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 416,
+        "quote": "* field order is preserved in [validation errors](#error-handling)"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 417,
+        "quote": "* field order is preserved by [`.dict()` and `.json()` etc.](exporting_models.md#modeldict)"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1350,
+        "quote": "* field order is preserved in the model [schema](json_schema.md)"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1351,
+        "quote": "* field order is preserved in [validation errors](#error-handling)"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1352,
+        "quote": "* field order is preserved by [`.model_dump()` and `.model_dump_json()` etc.](serialization.md#modelmodeldump)"
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-h10",
+    "query": "如何让模型的 schema 和字典导出自动按照中文字段别名的拼音顺序排列？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [],
+    "unanswerable_versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ]
+  },
+  {
+    "qid": "confidence-h11",
+    "query": "Pydantic v1.10.15 中，怎样声明一个允许 None 但输入时仍必须提供的字段？",
+    "versions": [
+      "v1.10.15"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 451,
+        "quote": "If you want to specify a field that can take a `None` value while still being required,"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 452,
+        "quote": "you can use `Optional` with `...`:"
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 456,
+        "quote": "In this model, `a`, `b`, and `c` can take `None` as a value. But `a` is optional, while `b` and `c` are required."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 457,
+        "quote": "`b` and `c` require a value, even if the value is `None`."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-h12",
+    "query": "Pydantic v2.7.4 中，仅标注 Optional 或 Any 而没有显式默认值，会隐式得到 None 吗？",
+    "versions": [
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1403,
+        "quote": "    In Pydantic V1, fields annotated with `Optional` or `Any` would be given an implicit default of `None` even if no"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1404,
+        "quote": "    default was explicitly specified. This behavior has changed in Pydantic V2, and there are no longer any type"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1405,
+        "quote": "    annotations that will result in a field having an implicit default value."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-h13",
+    "query": "仅查看 Pydantic v1.10.15，说明 Optional 与省略号如何定义必填可空字段。",
+    "versions": [
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [],
+    "expected_error": "version_conflict",
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-h14",
+    "query": "两个版本分别推荐用什么机制让字段默认值在每个模型实例创建时动态生成？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 461,
+        "quote": "When declaring a field with a default value, you may want it to be dynamic (i.e. different for each model)."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 462,
+        "quote": "To do this, you may want to use a `default_factory`."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1444,
+        "quote": "When declaring a field with a default value, you may want it to be dynamic (i.e. different for each model)."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1445,
+        "quote": "To do this, you may want to use a `default_factory`."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-h15",
+    "query": "Field(default_factory=...) 中的工厂抛出网络超时异常后，怎样配置自动重试三次和指数退避？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [],
+    "unanswerable_versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ]
+  },
+  {
+    "qid": "confidence-h16",
+    "query": "比较两个版本，PrivateAttr 的名称可以使用 __attr__ 这样的双下划线形式吗？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 491,
+        "quote": "Private attribute names must start with underscore to prevent conflicts with model fields: both `_attr` and `__attr__` "
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 492,
+        "quote": "are supported."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1535,
+        "quote": "Private attribute names must start with underscore to prevent conflicts with model fields. However, dunder names"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1536,
+        "quote": "(such as `__attr__`) are not supported."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-h17",
+    "query": "如何配置 PrivateAttr，让私有属性在保存模型时自动用 AES 加密并在加载时解密？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [],
+    "unanswerable_versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ]
+  },
+  {
+    "qid": "confidence-h18",
+    "query": "两个版本生成模型签名时，字段别名和字段名谁优先，什么时候会加入 **data？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 540,
+        "quote": "To be included in the signature, a field's alias or name must be a valid Python identifier. "
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 541,
+        "quote": "*pydantic* prefers aliases over names, but may use field names if the alias is not a valid Python identifier. "
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 543,
+        "quote": "If a field's alias and name are both invalid identifiers, a `**data` argument will be added."
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 544,
+        "quote": "In addition, the `**data` argument will always be present in the signature if `Config.extra` is `Extra.allow`."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1607,
+        "quote": "To be included in the signature, a field's alias or name must be a valid Python identifier."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1608,
+        "quote": "Pydantic will prioritize a field's alias over its name when generating the signature, but may use the field name if the"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1609,
+        "quote": "alias is not a valid Python identifier."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1611,
+        "quote": "If a field's alias and name are _both_ not valid identifiers (which may be possible through exotic use of `create_model`),"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1612,
+        "quote": "a `**data` argument will be added. In addition, the `**data` argument will always be present in the signature if"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1613,
+        "quote": "`model_config['extra'] == 'allow'`."
+      }
+    ],
+    "unanswerable_versions": []
+  },
+  {
+    "qid": "confidence-h19",
+    "query": "用 functools.wraps 装饰模型的自定义 __init__ 后，inspect.signature 会优先使用 __wrapped__ 还是 __signature__？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [],
+    "unanswerable_versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ]
+  },
+  {
+    "qid": "confidence-h20",
+    "query": "在两个版本中，match-case 匹配 Pydantic 模型时会创建新模型吗，实际执行了什么？",
+    "versions": [
+      "v1.10.15",
+      "v2.7.4"
+    ],
+    "critical": true,
+    "anchors": [
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 558,
+        "quote": "    A match-case statement may seem as if it creates a new model, but don't be fooled;  "
+      },
+      {
+        "release": "v1.10.15",
+        "path": "docs/usage/models.md",
+        "start": 559,
+        "quote": "    it is just syntactic sugar for getting an attribute and either comparing it or declaring and initializing it."
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1641,
+        "quote": "    A match-case statement may seem as if it creates a new model, but don't be fooled;"
+      },
+      {
+        "release": "v2.7.4",
+        "path": "docs/concepts/models.md",
+        "start": 1642,
+        "quote": "    it is just syntactic sugar for getting an attribute and either comparing it or declaring and initializing it."
+      }
+    ],
+    "unanswerable_versions": []
+  }
+]
