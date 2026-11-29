@@ -1,0 +1,55 @@
+name: Retrieval regression
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  retrieval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare evidence using the base scorer
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          if [[ -f baseline/kilokb/pr_report.py ]]; then
+            cd baseline
+            python -m kilokb.pr_report --repo "$GITHUB_WORKSPACE/candidate" --base "$BASE_SHA" --head "$HEAD_SHA" --output "$GITHUB_WORKSPACE/retrieval-report"
+          else
+            cd candidate
+            python -m kilokb.pr_report --repo "$GITHUB_WORKSPACE/candidate" --base "$BASE_SHA" --head "$HEAD_SHA" --bootstrap --output "$GITHUB_WORKSPACE/retrieval-report"
+          fi
+      - name: Publish job summary
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f retrieval-report/summary.md ]]; then
+            cat retrieval-report/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retrieval-report
+          path: retrieval-report/
+          if-no-files-found: error

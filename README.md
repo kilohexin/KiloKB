@@ -61,6 +61,27 @@ python -m kilokb search --snapshot-db kilokb-local.sqlite --kb-id pydantic --que
 
 当前后端用于单机与可复现验证。SQLite 同时持久化任务、暂存、向量和已发布快照。测试覆盖更新、删除、引用行号移动、失败重试、租约过期、乱序发布、HTTP 固定代次，以及增量与冷缓存全量构建的 Top K 对照。
 
+## PR 检索回归报告
+
+每个 PR 使用固定的 54 道题，覆盖之前的 50 道证据题和 4 道哨兵题。评分器与标签来自 base，两个端点各自检出自己的检索代码与语料。默认 `ci_small` 运行真实 BM25 Top 5，报告标明已运行的检索器和需要补跑完整模型的改动。
+
+```sh
+python -m kilokb.pr_report --base BASE_SHA --head HEAD_SHA --output pr-retrieval-report
+```
+
+从 base checkout 执行上面的命令，把两个 SHA 替换成目标提交。评分器也支持 `--repo` 指定包含这两个提交的仓库。首次引入评分器时使用 `--bootstrap` 明确建立首份基线，后续 CI 自动使用 base 的评分器和固定标签。
+
+| 判定 | 触发情形 | 退出码 |
+|---|---|---:|
+| `pass` | 同口径的可比题未触发门禁 | 0 |
+| `warn` | 宏平均证据覆盖下降超过 0.05 | 0 |
+| `fail` | 关键题错版、引用失效、比较题原本齐全的一侧丢失或执行失败 | 1 |
+| `needs_review` | 证据被改写、删除、歧义，或标签及评分协议有变更 | 2 |
+
+证据原句在新文档中唯一匹配时自动重定位。改写和删除进入人工复核。所有固定题和哨兵题都参与，版本冲突单独检查预期错误码。报告保留前后证据排名、首次可观察到的丢失阶段、原文链接及两侧轨迹。无答案计数衡量证据误返回。
+
+GitHub Actions 使用只读权限，把 `summary.md` 写入作业摘要并上传 `run.json`、`summary.json`、`diff.jsonl` 与 `traces/`。失败也会保留诊断附件。将 `Retrieval regression / retrieval` 配成 required check 后，可由仓库规则执行合并门禁。 [CI 工作流](.github/workflows/retrieval-pr.yml)
+
 ## 拒答评测与阈值
 
 [题集](evals/pydantic-confidence.json)覆盖有答案、库内无答案和版本冲突。50 道题按题族拆成开发集 30 道和留出集 20 道。无答案标注以仓库锁定的两份文档为范围。比较题按版本侧计分，版本冲突单独统计。
